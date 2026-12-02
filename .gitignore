@@ -16,3 +16,6 @@ backups/
 .supabase/
 
 supabase/.temp/
+
+# Conteúdo exclusivo: nunca versionar vídeos pagos
+assets/videos/*.mp4
