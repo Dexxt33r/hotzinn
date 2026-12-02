@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0410" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Mylena — área de membros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css?v=9" />
+</head>
+<body class="members-page">
+
+<header class="members-bar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">Mylena<small>área de membros</small></span>
+  </a>
+  <div class="members-user">
+    <span id="memberEmail">—</span>
+    <button class="btn btn-ghost" id="logoutBtn">Sair</button>
+  </div>
+</header>
+
+<main class="members-main">
+
+  <section id="loading" class="members-state">
+    <div class="spinner"></div>
+    <p>Verificando seu acesso…</p>
+  </section>
+
+  <section id="noAuth" class="members-state" hidden>
+    <h1>Entra pra ver</h1>
+    <p>Essa área é só pra quem já tem conta e comprou um plano.</p>
+    <a class="btn btn-primary btn-lg" href="index.html#chat">Falar comigo</a>
+  </section>
+
+  <section id="noAccess" class="members-state" hidden>
+    <h1>Ainda não liberado</h1>
+    <p>Sua conta tá de pé, mas nenhum plano foi ativado nela ainda.</p>
+    <a class="btn btn-primary btn-lg" href="index.html#planos">Ver planos</a>
+  </section>
+
+  <section id="content" hidden>
+    <div class="members-head">
+      <span class="eyebrow">bem-vindo ao privado</span>
+      <h1>Oi, <em id="memberName">lindo</em>.</h1>
+      <p>Tudo que você comprou tá aqui. Conteúdo novo cai toda semana.</p>
+    </div>
+    <div id="products"></div>
+  </section>
+
+</main>
+
+<script src="js/config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/player.js?v=1"></script>
+<script src="js/members.js?v=3"></script>
+</body>
+</html>

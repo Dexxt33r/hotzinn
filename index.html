@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0410" />
+<title>Mylena — Veja aqui meus conteúdos (privadinhos)</title>
+<meta name="description" content="Os privadinhos que ninguém viu ainda. Prévia liberada no chat, conteúdo completo no privado. Vagas limitadas." />
+<meta property="og:title" content="Mylena — privadinhos que ninguém viu ainda" />
+<meta property="og:description" content="Fala comigo no chat que eu te mostro uma prévia. Só pra você." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/previas/p8.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff2d8f'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='38' font-weight='800' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/previas/p8.png" />
+<link rel="stylesheet" href="css/style.css?v=9" />
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-logo">M<span>♡</span></div>
+    <h2 id="gateTitle">Você tem 18 anos ou mais?</h2>
+    <p>Este site contém conteúdo adulto explícito. Ao entrar você declara ser maior de idade e estar de acordo com os termos.</p>
+    <div class="gate-actions">
+      <button class="btn btn-primary" id="gateYes">Sim, tenho 18+</button>
+      <button class="btn btn-ghost" id="gateNo">Não, sair</button>
+    </div>
+    <span class="gate-note">Conteúdo destinado exclusivamente a adultos.</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">Mylena<small>privadinhos</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#chat">Falar comigo</a>
+    <a href="#privados">Privadinhos</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">Dúvidas</a>
+    <a class="nav-bought" href="entrar.html">Já comprei</a>
+  </nav>
+  <button class="btn btn-ghost nav-login" id="navLogin">Entrar</button>
+  <a class="btn btn-primary nav-cta" href="#chat">Entrar no chat</a>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="pill promo-pill"><i class="dot"></i> PROMO DE HOJE • Completo por R$ 42,20</span>
+        <h1>Veja aqui meus <em>conteúdos</em>.<br />Os privadinhos que <span class="hl">ninguém viu ainda</span>.</h1>
+        <p>Eu não posto tudo. O que é bom de verdade fica guardado — e eu só abro pra quem chega perto. Entra no chat, puxa conversa comigo e eu te mostro uma prévia. <strong>Só pra você.</strong></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#chat">Quero minha prévia grátis <span class="arr">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#privados">Ver o que tem dentro</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong data-count="12480">0</strong><span>fãs no privado</span></div>
+          <div><strong data-count="327">0</strong><span>vídeos exclusivos</span></div>
+          <div><strong data-count="98">0</strong><span>% voltam</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="chat-head">
+              <img src="assets/previas/p8.png" alt="Mylena" />
+              <div>
+                <strong>Mylena</strong>
+                <span class="typing-live"><i></i><i></i><i></i> digitando…</span>
+              </div>
+            </div>
+            <div class="phone-thread">
+              <div class="bubble bot">oi… você veio pelo link? 👀</div>
+              <div class="bubble user">vim sim 😏</div>
+              <div class="bubble bot">eu sabia. te mostro uma prévia, mas só pra você…</div>
+              <div class="bubble img"><img src="assets/previas/p4.png" alt="prévia" /></div>
+              <div class="bubble bot">isso é só o começo. quer ver o resto?</div>
+            </div>
+            <a class="phone-cta" href="#chat">Responder agora →</a>
+          </div>
+        </div>
+        <div class="float-card f1">🔥 <b>+312</b> hoje</div>
+        <div class="float-card f2">🔒 <b>privado</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="section chat-section" id="chat">
+    <div class="section-head">
+      <span class="eyebrow">fala comigo</span>
+      <h2>Não sou um site. Sou <em>eu</em>, aqui do outro lado.</h2>
+      <p>Puxa conversa. Eu respondo, te provoco, te mostro uma prévia… e se você for bom menino, eu abro o resto. 👇</p>
+    </div>
+
+    <div class="chat-shell">
+      <div class="chat-phone">
+        <div class="chat-top">
+          <button class="chat-back" aria-hidden="true">‹</button>
+          <div class="chat-avatar">
+            <img src="assets/previas/p8.png" alt="Mylena" />
+            <i class="online"></i>
+          </div>
+          <div class="chat-id">
+            <strong>Mylena ♡</strong>
+            <span id="chatStatus">online • digitando…</span>
+          </div>
+          <div class="chat-top-actions">
+            <span>🔒</span>
+          </div>
+        </div>
+
+        <div class="chat-body" id="chatBody" aria-live="polite"></div>
+
+        <div class="chat-quick" id="chatQuick"></div>
+
+        <form class="chat-input" id="chatForm">
+          <input type="text" id="chatText" placeholder="Escreve pra mim…" autocomplete="off" />
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+
+      <aside class="chat-side">
+        <div class="side-badge">🔞 Prévia liberada</div>
+        <h3>Ela vai te mandar fotos.<br />De verdade.</h3>
+        <p>O chat responde como se fosse ela. Cada mensagem sua destrava a próxima prévia. Quanto mais você conversa, mais ela mostra.</p>
+        <ul class="side-list">
+          <li><span>01</span> Você puxa assunto</li>
+          <li><span>02</span> Ela manda a primeira prévia</li>
+          <li><span>03</span> Você responde → ela esquenta</li>
+          <li><span>04</span> Ela abre o privado</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#planos">Quero o conteúdo completo</a>
+        <p class="side-foot">Sem cadastro. Sem enrolação. Só você e eu.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRIVADOS / GALERIA -->
+  <section class="section" id="privados">
+    <div class="section-head">
+      <span class="eyebrow">o que tem dentro</span>
+      <h2>Meus <em>privadinhos</em>. Bloqueados por um motivo.</h2>
+      <p>Isso aqui é só a vitrine. O conteúdo de verdade — os vídeos longos, os ângulos que eu não posto — fica no privado.</p>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <figure class="g-item locked">
+        <img src="assets/previas/p1.png" alt="Privadinho 1" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked">
+        <img src="assets/previas/p2.png" alt="Privadinho 2" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked">
+        <img src="assets/previas/p3.png" alt="Privadinho 3" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked">
+        <img src="assets/previas/p4.png" alt="Privadinho 4" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked">
+        <img src="assets/previas/p5.png" alt="Privadinho 5" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked">
+        <img src="assets/previas/p6.png" alt="Privadinho 6" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked">
+        <img src="assets/previas/p7.png" alt="Privadinho 7" loading="lazy" />
+        <div class="g-lock"><span>🔒</span><small>liberar no chat</small></div>
+      </figure>
+      <figure class="g-item locked video">
+        <video src="assets/videos/v1.mp4" muted loop playsinline preload="none" poster="assets/previas/p8.png"></video>
+        <div class="g-lock"><span>▶</span><small>vídeo privado</small></div>
+        <span class="g-tag">12:04</span>
+      </figure>
+      <figure class="g-item locked video">
+        <video src="assets/videos/v2.mp4" muted loop playsinline preload="none" poster="assets/previas/p6.png"></video>
+        <div class="g-lock"><span>▶</span><small>vídeo privado</small></div>
+        <span class="g-tag">08:37</span>
+      </figure>
+    </div>
+
+    <div class="gallery-cta">
+      <p>Desbloqueie tudo. Sem blur, sem censura, sem "prévia".</p>
+      <a class="btn btn-primary btn-lg" href="#planos">Desbloquear meus privadinhos →</a>
+    </div>
+  </section>
+
+  <!-- PROVA SOCIAL -->
+  <section class="section proof">
+    <div class="section-head">
+      <span class="eyebrow">eles já entraram</span>
+      <h2>O que dizem <em>depois</em>.</h2>
+    </div>
+    <div class="quotes">
+      <blockquote>
+        <div class="stars">★★★★★</div>
+        <p>"Comecei no chat achando que era fake. Ela mandou 3 prévias antes de eu piscar. Assinei na hora."</p>
+        <footer>— Rafa, 27</footer>
+      </blockquote>
+      <blockquote>
+        <div class="stars">★★★★★</div>
+        <p>"O vídeo de 12 minutos não sai da minha cabeça. Melhor compra do ano, sem exagero."</p>
+        <footer>— Diego, 31</footer>
+      </blockquote>
+      <blockquote>
+        <div class="stars">★★★★★</div>
+        <p>"O chat responde de um jeito que parece que ela tá digitando pra você. Vicia."</p>
+        <footer>— Lucas, 24</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="section plans" id="planos">
+    <div class="section-head">
+      <span class="eyebrow">escolhe</span>
+      <h2>Quanto você quer <em>ver</em>?</h2>
+      <p>Sem mensalidade escondida. Sem renovação automática. Você escolhe, eu abro.</p>
+    </div>
+
+    <div class="promo-banner">
+      <span class="promo-fire">🔥</span>
+      <div>
+        <strong>HIPER PROMOÇÃO — SÓ HOJE</strong>
+        <small>Privadinho Completo de R$ 64,00 por R$ 42,20. Amanhã volta ao preço cheio.</small>
+      </div>
+      <span class="promo-timer" id="promoTimer">23:59:59</span>
+    </div>
+
+    <div class="plan-grid">
+      <article class="plan">
+        <span class="plan-tag">Teste 7 dias</span>
+        <h3>Provadinha 7 dias</h3>
+        <div class="price"><small>R$</small>19<sup>,90</sup></div>
+        <p class="plan-desc">Gostinho rápido: só o básico, por 7 dias.</p>
+        <ul>
+          <li>✓ 10 fotos exclusivas</li>
+          <li>✓ 2 vídeos curtos</li>
+          <li>✓ Acesso por 7 dias</li>
+          <li class="off">✗ Vídeos longos</li>
+          <li class="off">✗ Conteúdo novo</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" data-checkout="provadinha">Quero o teste</a>
+        <span class="plan-note-inline">expira em 7 dias, sem renovação</span>
+      </article>
+
+      <article class="plan featured promo">
+        <span class="plan-tag hot">🔥 SÓ HOJE</span>
+        <h3>Privadinho Completo</h3>
+        <div class="price promo-price">
+          <s>R$ 64,00</s>
+          <span><small>R$</small>42<sup>,20</sup></span>
+        </div>
+        <p class="plan-desc">Tudo que eu não posto. Tudo mesmo — e hoje tá quase de graça.</p>
+        <ul>
+          <li>✓ +320 fotos e vídeos</li>
+          <li>✓ Vídeos longos (até 12 min)</li>
+          <li>✓ Conteúdo novo toda semana</li>
+          <li>✓ Acesso vitalício</li>
+          <li>✓ Chat prioritário comigo</li>
+          <li>✓ Acesso liberado na hora</li>
+        </ul>
+        <a class="btn btn-primary btn-block pulse" data-checkout="completo">Quero tudo por R$ 42,20 🔥</a>
+        <span class="plan-warn">depois de hoje volta pra R$ 64,00</span>
+        <div class="stock"><span style="width:82%"></span><small>82% das vagas de hoje já foram</small></div>
+      </article>
+
+      <article class="plan">
+        <span class="plan-tag">Viciados</span>
+        <h3>Sem Limites</h3>
+        <div class="price"><small>R$</small>89<sup>,90</sup></div>
+        <p class="plan-desc">Pra quem não quer perder nada. Nem um segundo.</p>
+        <ul>
+          <li>✓ Tudo do completo</li>
+          <li>✓ Vídeos custom sob pedido</li>
+          <li>✓ Chamadas privadas</li>
+          <li>✓ Grupo fechado VIP</li>
+          <li>✓ Atendimento direto comigo</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" data-checkout="semlimites">Quero sem limites</a>
+      </article>
+    </div>
+
+    <div class="plan-note">
+      <span>🔒</span> Pagamento seguro • PIX libera na hora • Acesso imediato, sem espera
+    </div>
+
+    <div class="already-bought">
+      <div>
+        <strong>Já comprou antes?</strong>
+        <span>Entra na sua conta e o conteúdo abre na hora.</span>
+      </div>
+      <a class="btn btn-ghost" href="entrar.html">Já comprei, quero entrar</a>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="final-glow"></div>
+    <div class="final-inner">
+      <span class="pill shake"><i class="dot"></i> Ela tá online agora</span>
+      <h2>Eu tô aqui. Você vem?</h2>
+      <p>As prévias são grátis. O Completo por R$ 42,20 é só hoje.</p>
+      <a class="btn btn-primary btn-lg" href="#planos">Garantir R$ 42,20 agora →</a>
+      <div class="countdown" id="countdown">
+        <div><b id="cd-h">00</b><span>horas</span></div>
+        <div><b id="cd-m">00</b><span>min</span></div>
+        <div><b id="cd-s">00</b><span>seg</span></div>
+      </div>
+      <small class="final-small">depois volta pra R$ 64,00</small>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">dúvidas</span>
+      <h2>Antes que você pergunte.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>O chat é você de verdade? <span>+</span></summary>
+        <p>Sou eu do outro lado, te respondendo. As prévias que chegam no chat são minhas, enviadas na hora. O resto do conteúdo fica no privado.</p>
+      </details>
+      <details>
+        <summary>Como recebo o conteúdo depois de pagar? <span>+</span></summary>
+        <p>Assim que o pagamento confirma, o acesso é liberado na hora. Você recebe o link direto no seu chat e por e-mail.</p>
+      </details>
+      <details>
+        <summary>É seguro? Aparece meu nome? <span>+</span></summary>
+        <p>Pagamento processado por plataforma segura. Na sua fatura aparece um nome neutro. Ninguém vê o que você comprou além de você e eu.</p>
+      </details>
+      <details>
+        <summary>Como funciona o acesso? <span>+</span></summary>
+        <p>Assim que o PIX confirma, o acesso é liberado na hora. Já tem conta? Clica em "Já comprei" e entra direto na sua área.</p>
+      </details>
+      <details>
+        <summary>Com que frequência você posta? <span>+</span></summary>
+        <p>Conteúdo novo toda semana. Quem tá no "Sem Limites" recebe antes de todo mundo.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Mylena<small>privadinhos</small></span>
+    </div>
+    <nav class="footer-links">
+      <a href="#chat">Chat</a>
+      <a href="#privados">Privadinhos</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+  <p class="footer-legal">Este site contém conteúdo adulto destinado exclusivamente a maiores de 18 anos. Todo o conteúdo é de propriedade da criadora. Proibida a reprodução. Ao usar este site você concorda com os termos e confirma ser maior de idade. © <span id="year"></span> Mylena.</p>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <div><strong>Tá esperando o quê?</strong><span>Ela tá online agora 👀</span></div>
+  <a class="btn btn-primary" href="#chat">Falar comigo</a>
+</div>
+
+<script src="js/config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/auth.js?v=2"></script>
+<script src="js/chat.js?v=7"></script>
+<script src="js/main.js?v=9"></script>
+</body>
+</html>

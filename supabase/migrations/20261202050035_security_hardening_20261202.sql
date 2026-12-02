@@ -1,0 +1,20 @@
+
+revoke all on all tables in schema public from anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant update(name) on public.profiles to authenticated;
+grant select on public.purchases, public.entitlements to authenticated;
+grant all on public.products, public.profiles, public.purchases, public.entitlements to service_role;
+alter default privileges in schema public revoke all on tables from anon, authenticated;
+alter default privileges in schema public grant all on tables to service_role;
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+revoke all on function public.grant_entitlement(uuid,text,uuid,timestamptz) from public, anon, authenticated;
+revoke all on function public.revoke_entitlement(uuid,text) from public, anon, authenticated;
+revoke all on function public.begin_purchase(uuid,text,text,integer,text) from public, anon, authenticated;
+revoke all on function public.confirm_purchase(text,text,integer,timestamptz,timestamptz,jsonb) from public, anon, authenticated;
+revoke all on function public.fail_purchase(text,text) from public, anon, authenticated;
+grant execute on function public.grant_entitlement(uuid,text,uuid,timestamptz) to service_role;
+grant execute on function public.revoke_entitlement(uuid,text) to service_role;
+grant execute on function public.begin_purchase(uuid,text,text,integer,text) to service_role;
+grant execute on function public.confirm_purchase(text,text,integer,timestamptz,timestamptz,jsonb) to service_role;
+grant execute on function public.fail_purchase(text,text) to service_role;

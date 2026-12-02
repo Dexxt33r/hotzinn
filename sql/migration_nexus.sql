@@ -1,0 +1,1 @@
+-- NexusPag RPCs and purchase fields are included in schema.sql. This legacy file is intentionally a no-op to prevent a second, weaker implementation from being applied.

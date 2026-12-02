@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0410" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Mylena — entrar na minha conta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff2d8f'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='38' font-weight='800' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css?v=8" />
+</head>
+<body class="enter-page">
+
+<div class="enter-bg">
+  <span class="enter-orb o1"></span>
+  <span class="enter-orb o2"></span>
+  <span class="enter-orb o3"></span>
+</div>
+
+<a class="enter-back" href="index.html">‹ voltar pro site</a>
+
+<main class="enter-wrap">
+  <section class="enter-card">
+    <div class="enter-logo">M</div>
+    <span class="enter-eyebrow">já comprei</span>
+    <h1>Entra e pega o que é seu.</h1>
+    <p class="enter-sub">Usa o mesmo e-mail da compra. Seu acesso abre na hora.</p>
+
+    <div class="enter-tabs" role="tablist">
+      <button class="enter-tab active" data-mode="login" role="tab" aria-selected="true">Já tenho conta</button>
+      <button class="enter-tab" data-mode="signup" role="tab" aria-selected="false">Criar conta</button>
+    </div>
+
+    <form id="enterForm" class="enter-form" novalidate>
+      <label>E-mail
+        <input type="email" id="enterEmail" placeholder="voce@email.com" autocomplete="email" required />
+      </label>
+      <label>Senha
+        <input type="password" id="enterPass" placeholder="mínimo 6 caracteres" autocomplete="current-password" minlength="6" required />
+      </label>
+      <p class="auth-error" id="enterError"></p>
+      <button class="btn btn-primary btn-block btn-lg" type="submit" id="enterSubmit">Entrar na minha conta</button>
+    </form>
+
+    <p class="enter-help" id="enterHelp">
+      Comprou com outro e-mail? <a href="index.html#chat">Fala comigo no chat</a> que eu resolvo.
+    </p>
+
+    <div class="enter-divider"><span>ou</span></div>
+
+    <a class="btn btn-ghost btn-block" href="index.html#planos">Ainda não comprei — ver planos</a>
+
+    <p class="enter-foot">
+      Conteúdo para maiores de 18 anos. Acesso pessoal e intransferível.
+    </p>
+  </section>
+
+  <aside class="enter-side">
+    <span class="pill"><i class="dot"></i> acesso imediato</span>
+    <h2>Pagou, entrou.<br />Sem espera.</h2>
+    <ul>
+      <li><b>01</b> Login com o e-mail da compra</li>
+      <li><b>02</b> Acesso liberado na hora</li>
+      <li><b>03</b> Conteúdo novo toda semana</li>
+    </ul>
+    <div class="enter-quote">
+      <div class="stars">★★★★★</div>
+      <p>"Entrei, cliquei e os vídeos já estavam lá. Rápido demais."</p>
+      <footer>— Rafa, 27</footer>
+    </div>
+  </aside>
+</main>
+
+<script src="js/config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/entrar.js?v=1"></script>
+</body>
+</html>
