@@ -1,4 +1,4 @@
-/* MYLENA — página de login para clientes que já compraram */
+﻿/* MYLENA â€” pÃ¡gina de login para clientes que jÃ¡ compraram */
 (function () {
   'use strict';
 
@@ -22,7 +22,7 @@
   function translate(err) {
     var message = (err && err.message) || 'Algo deu errado.';
     if (/Invalid login credentials/i.test(message)) return 'E-mail ou senha incorretos.';
-    if (/Email not confirmed/i.test(message)) return 'Esta conta ainda não foi confirmada. Entre em contato para receber ajuda.';
+    if (/Email not confirmed/i.test(message)) return 'Esta conta ainda nÃ£o foi confirmada. Entre em contato para receber ajuda.';
     if (/rate limit/i.test(message)) return 'Muitas tentativas. Aguarde um pouco.';
     return message;
   }
@@ -35,24 +35,24 @@
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (busy) return;
-    if (!configured) return showError('Login indisponível no momento.');
+    if (!configured) return showError('Login indisponÃ­vel no momento.');
 
     var email = (emailEl.value || '').trim();
     var password = passEl.value || '';
-    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
-      return showError('Digite um e-mail válido.');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return showError('Digite um e-mail vÃ¡lido.');
     }
     if (password.length < 6) return showError('A senha precisa ter pelo menos 6 caracteres.');
 
     busy = true;
     submitEl.disabled = true;
-    submitEl.textContent = 'Entrando…';
+    submitEl.textContent = 'Entrandoâ€¦';
     showError('');
 
     try {
       var result = await client.auth.signInWithPassword({ email: email, password: password });
       if (result.error) throw result.error;
-      submitEl.textContent = 'Abrindo seu conteúdo…';
+      submitEl.textContent = 'Abrindo seu conteÃºdoâ€¦';
       window.location.replace('membros.html?pago=0');
     } catch (error) {
       showError(translate(error));
@@ -64,5 +64,5 @@
   });
 
   if (configured) go();
-  else showError('Login indisponível: configure o Supabase.');
+  else showError('Login indisponÃ­vel: configure o Supabase.');
 })();
