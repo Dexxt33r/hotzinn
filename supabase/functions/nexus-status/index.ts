@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
-const APP_ORIGIN = "https://mylenahh.vercel.app";
+const APP_ORIGIN = "https://mylenahhpriv.vercel.app";
 const CORS = {
   "Access-Control-Allow-Origin": APP_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
