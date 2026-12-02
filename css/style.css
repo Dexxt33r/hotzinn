@@ -950,6 +950,7 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(90deg, #ff2d8f, #ffcf6b);
   animation: stockFill 1.4s var(--ease) both;
 }
+.stock > .stock-fill-82 { width: 82%; }
 @keyframes stockFill { from { width: 0 !important; } }
 .stock small {
   position: absolute;

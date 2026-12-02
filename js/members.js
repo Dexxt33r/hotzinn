@@ -8,7 +8,7 @@
 
   var CFG = window.MYLENA_CONFIG || {};
   var BUCKET = 'privado';
-  var SIGNED_TTL = 60 * 60 * 3; // 3h — renova ao recarregar
+  var SIGNED_TTL = 60 * 60; // 1h — renova ao recarregar
 
   var $ = function (id) { return document.getElementById(id); };
   var state = {

@@ -8,18 +8,20 @@
 // ============================================================
 
 // @ts-nocheck
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 
+const APP_ORIGIN = "https://mylenahh.vercel.app";
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": APP_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
 };
 
 const NEXUS_BASE = (Deno.env.get("NEXUS_BASE_URL") ?? "https://nexuspag.com").replace(/\/$/, "");
 const NEXUS_KEY = Deno.env.get("NEXUS_API_KEY")!;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const APP_URL = (Deno.env.get("APP_URL") ?? "").replace(/\/$/, "");
+const APP_URL = APP_ORIGIN;
 
 const admin = createClient(
   SUPABASE_URL,
@@ -27,10 +29,10 @@ const admin = createClient(
   { auth: { persistSession: false } },
 );
 
-function json(body: unknown, status = 200) {
+function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS, "Content-Type": "application/json" },
+    headers: { ...CORS, "Content-Type": "application/json", ...extraHeaders },
   });
 }
 
@@ -98,10 +100,18 @@ function cleanName(value: unknown): string | undefined {
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  if (origin && origin !== APP_ORIGIN) return new Response("origin not allowed", { status: 403 });
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
 
   try {
+    const contentType = req.headers.get("content-type") ?? "";
+    if (!contentType.toLowerCase().startsWith("application/json")) {
+      return json({ error: "content-type inválido" }, 415);
+    }
+    const declaredLength = Number(req.headers.get("content-length") ?? 0);
+    if (declaredLength > 4096) return json({ error: "requisição muito grande" }, 413);
     if (!NEXUS_KEY || !SUPABASE_URL || !Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || !Deno.env.get("SUPABASE_ANON_KEY")) {
       console.error("[nexus-checkout] server configuration incomplete");
       return json({ error: "checkout temporarily unavailable" }, 503);
@@ -118,8 +128,23 @@ Deno.serve(async (req) => {
     if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
     const user = userData.user;
 
-    const body = await req.json().catch(() => ({}));
-    const productId = String(body.product_id ?? "");
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 4096) {
+      return json({ error: "requisição muito grande" }, 413);
+    }
+    let body: any;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return json({ error: "JSON inválido" }, 400);
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "corpo inválido" }, 400);
+    }
+    const productId = typeof body.product_id === "string" ? body.product_id : "";
+    if (!/^[a-z0-9_-]{1,64}$/.test(productId)) {
+      return json({ error: "produto inválido" }, 400);
+    }
 
     // preço sempre do banco
     const { data: product, error: prodErr } = await admin
@@ -141,6 +166,25 @@ Deno.serve(async (req) => {
 
     if (ent && (!ent.expires_at || new Date(ent.expires_at) > new Date())) {
       return json({ already: true, url: `${APP_URL || ""}/membros.html` });
+    }
+
+    // Limite atômico por usuário: 5 tentativas a cada 10 minutos.
+    // Falha fechada se o banco não conseguir aplicar o controle.
+    const { data: limitRows, error: limitErr } = await admin.rpc("consume_checkout_rate_limit", {
+      p_user_id: user.id,
+      p_limit: 5,
+      p_window_seconds: 600,
+    });
+    if (limitErr) {
+      console.error("[nexus-checkout] rate limit unavailable:", limitErr.message);
+      return json({ error: "checkout temporariamente indisponível" }, 503);
+    }
+    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
+    if (!limit?.allowed) {
+      const retryAfter = Math.max(1, Math.ceil((new Date(limit?.reset_at ?? Date.now() + 600000).getTime() - Date.now()) / 1000));
+      return json({ error: "muitas tentativas. Aguarde alguns minutos." }, 429, {
+        "Retry-After": String(retryAfter),
+      });
     }
 
     // dados do comprador (completos já existentes)

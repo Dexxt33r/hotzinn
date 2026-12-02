@@ -8,7 +8,7 @@
 
 // @ts-nocheck
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",

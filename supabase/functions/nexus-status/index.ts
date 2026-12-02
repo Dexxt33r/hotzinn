@@ -1,9 +1,11 @@
 // @ts-nocheck
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+const APP_ORIGIN = "https://mylenahh.vercel.app";
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": APP_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
 };
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 function json(body: unknown, status = 200) {
@@ -12,6 +14,8 @@ function json(body: unknown, status = 200) {
   });
 }
 Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  if (origin && origin !== APP_ORIGIN) return new Response("origin not allowed", { status: 403 });
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
   try {
@@ -24,8 +28,16 @@ Deno.serve(async (req) => {
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
     const user = userData.user;
-    const body = await req.json().catch(() => ({}));
-    const reference = String(body.reference ?? "").trim();
+    const contentType = req.headers.get("content-type") ?? "";
+    if (!contentType.toLowerCase().startsWith("application/json")) return json({ error: "content-type inválido" }, 415);
+    const declaredLength = Number(req.headers.get("content-length") ?? 0);
+    if (declaredLength > 2048) return json({ error: "requisição muito grande" }, 413);
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 2048) return json({ error: "requisição muito grande" }, 413);
+    let body: any;
+    try { body = JSON.parse(rawBody); } catch { return json({ error: "JSON inválido" }, 400); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "corpo inválido" }, 400);
+    const reference = typeof body.reference === "string" ? body.reference.trim() : "";
     if (!reference || reference.length > 200) return json({ error: "reference obrigatória ou inválida" }, 400);
     const admin = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
       auth: { persistSession: false },
