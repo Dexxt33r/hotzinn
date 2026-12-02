@@ -229,7 +229,7 @@
       if (auth && auth.configured) {
         e.preventDefault();
         if (!auth.session) {
-          auth.open('login', plan);
+          auth.open('signup', plan);
           return;
         }
         auth.startCheckout(plan);

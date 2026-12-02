@@ -84,12 +84,12 @@
       titleEl.textContent = 'Criar conta';
       submitEl.textContent = 'Criar minha conta';
       passInput.autocomplete = 'new-password';
-      switchEl.innerHTML = 'Já tem conta? <b data-mode="login">Entrar</b>';
+      switchEl.innerHTML = state.pendingPlan ? 'Já tem conta? <b data-mode="login">Entrar</b>' : '';
     } else {
       titleEl.textContent = 'Entrar';
       submitEl.textContent = 'Entrar';
       passInput.autocomplete = 'current-password';
-      switchEl.innerHTML = 'Primeira vez aqui? <b data-mode="signup">Criar conta</b>';
+      switchEl.innerHTML = state.pendingPlan ? 'Primeira compra? <b data-mode="signup">Criar conta</b>' : '';
     }
   }
 
@@ -104,8 +104,8 @@
       return false;
     }
     buildModal();
-    if (plan) state.pendingPlan = plan;
-    setMode(mode || 'login');
+    state.pendingPlan = plan || null;
+    setMode(mode || (plan ? 'signup' : 'login'));
     modal.classList.add('open');
     document.body.classList.add('locked');
     setTimeout(function () { emailInput.focus(); }, 120);
@@ -143,13 +143,14 @@
         var su = await client.auth.signUp({
           email: email,
           password: pass,
-          options: { emailRedirectTo: location.origin + location.pathname }
+          options: { data: { source: 'checkout' } }
         });
         if (su.error) throw su.error;
 
         if (!su.data.session) {
-          /* confirmação de e-mail ativada no projeto */
-          showError('Conta criada. Confere seu e-mail pra confirmar e depois volta aqui.');
+          /* Confirmação de e-mail precisa estar desligada no Supabase.
+             Assim o cadastro entra sem disparar e-mail de confirmação. */
+          showError('O cadastro não concluiu o login. Verifique se “Confirm email” está desligado no Supabase Auth.');
           submitEl.disabled = false;
           submitEl.textContent = 'Criar minha conta';
           return;
@@ -180,7 +181,7 @@
     var m = (err && err.message) || 'Algo deu errado.';
     if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
     if (/already registered/i.test(m)) return 'Esse e-mail já tem conta. Faz login.';
-    if (/Email not confirmed/i.test(m)) return 'Confirma teu e-mail primeiro.';
+    if (/Email not confirmed/i.test(m)) return 'Este e-mail ainda não foi confirmado. Entre em contato para liberar sua conta.';
     if (/rate limit/i.test(m)) return 'Muitas tentativas. Espera um pouco.';
     return m;
   }
