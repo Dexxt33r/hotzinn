@@ -503,6 +503,8 @@
 
   async function startCheckout(plan) {
     if (!client) return;
+    var currentSession = await client.auth.getSession();
+    state.session = currentSession.data.session || null;
     if (!state.session) {
       openPix();
       renderCheckoutCredentials(plan);
