@@ -228,10 +228,6 @@
       /* 1) Supabase configurado: exige login e abre o checkout da Edge Function */
       if (auth && auth.configured) {
         e.preventDefault();
-        if (!auth.session) {
-          auth.open('signup', plan);
-          return;
-        }
         auth.startCheckout(plan);
         return;
       }

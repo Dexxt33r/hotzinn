@@ -316,7 +316,9 @@
       '<div class="pix-qr">' + qr + '</div>' +
       '<button class="btn btn-ghost btn-block pix-copy" id="pixCopy">Copiar código PIX</button>' +
       '<div class="pix-status" id="pixStatus"><span class="pix-dot"></span> Aguardando o pagamento…</div>' +
-      '<p class="pix-count" id="pixCount"></p>';
+      '<p class="pix-count" id="pixCount"></p>' +
+      '<div class="pix-account-note"><strong>Seu acesso ? ?rea de membros</strong><span>Conta: ' + esc(state.session && state.session.user && state.session.user.email) + '</span><small>Guarde a senha que voc? escolheu no checkout. Ela ser? usada para entrar novamente em membros.html.</small></div>';
+      '<div class="pix-account-note"><strong>Seu acesso ? ?rea de membros</strong><span>Conta: ' + esc(state.session && state.session.user && state.session.user.email) + '</span><small>Guarde a senha que voc? escolheu no checkout. Ela ser? usada para entrar novamente em membros.html.</small></div>';
 
     var copyBtn = body.querySelector('#pixCopy');
     copyBtn.addEventListener('click', function () {
@@ -422,9 +424,95 @@
     pix.poll = setInterval(check, 3000);
   }
 
+  function renderCheckoutCredentials(plan) {
+    var body = pix.modal.querySelector('#pixBody');
+    var title = pix.modal.querySelector('#pixTitle');
+    var prod = pix.modal.querySelector('#pixProduct');
+    var foot = pix.modal.querySelector('#pixFoot');
+    var loginMode = false;
+
+    title.textContent = 'Finalize sua compra';
+    prod.textContent = 'Crie seu acesso para receber o conteúdo';
+    foot.textContent = 'A conta é criada dentro do checkout. Não precisa se cadastrar antes.';
+
+    body.innerHTML =
+      '<form class="pix-credentials" id="pixCredentials" novalidate>' +
+        '<label>E-mail<input type="email" id="pixAccountEmail" autocomplete="email" placeholder="voce@email.com" required></label>' +
+        '<label>Senha<input type="password" id="pixAccountPassword" autocomplete="new-password" minlength="6" placeholder="Mínimo de 6 caracteres" required></label>' +
+        '<p class="pix-credentials-error" id="pixCredentialsError" role="alert"></p>' +
+        '<button class="btn btn-primary btn-block" type="submit" id="pixCredentialsSubmit">Criar conta e gerar PIX</button>' +
+        '<button class="pix-login-toggle" type="button" id="pixLoginToggle">Já tenho conta? Entrar</button>' +
+      '</form>';
+
+    var formEl = body.querySelector('#pixCredentials');
+    var emailEl = body.querySelector('#pixAccountEmail');
+    var passEl = body.querySelector('#pixAccountPassword');
+    var errorEl = body.querySelector('#pixCredentialsError');
+    var submitEl = body.querySelector('#pixCredentialsSubmit');
+    var toggleEl = body.querySelector('#pixLoginToggle');
+
+    toggleEl.addEventListener('click', function () {
+      loginMode = !loginMode;
+      title.textContent = loginMode ? 'Entre para continuar' : 'Finalize sua compra';
+      submitEl.textContent = loginMode ? 'Entrar e gerar PIX' : 'Criar conta e gerar PIX';
+      passEl.autocomplete = loginMode ? 'current-password' : 'new-password';
+      toggleEl.textContent = loginMode ? 'Ainda não tenho conta? Criar agora' : 'Já tenho conta? Entrar';
+      errorEl.textContent = '';
+    });
+
+    formEl.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (state.busy) return;
+      var email = (emailEl.value || '').trim();
+      var password = passEl.value || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Informe um e-mail válido.';
+        return;
+      }
+      if (password.length < 6) {
+        errorEl.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+        return;
+      }
+
+      state.busy = true;
+      submitEl.disabled = true;
+      submitEl.textContent = loginMode ? 'Entrando…' : 'Criando conta…';
+      errorEl.textContent = '';
+      try {
+        var authResult = loginMode
+          ? await client.auth.signInWithPassword({ email: email, password: password })
+          : await client.auth.signUp({
+              email: email,
+              password: password,
+              options: { data: { source: 'checkout' } }
+            });
+        if (authResult.error) throw authResult.error;
+        if (!authResult.data.session) {
+          throw new Error('Não foi possível iniciar a sessão. Confirme que Confirm email está desligado no Supabase Auth.');
+        }
+        await refresh();
+        await createPixForUser(plan);
+      } catch (err) {
+        errorEl.textContent = translateError(err);
+        state.busy = false;
+        submitEl.disabled = false;
+        submitEl.textContent = loginMode ? 'Entrar e gerar PIX' : 'Criar conta e gerar PIX';
+      }
+    });
+  }
+
   async function startCheckout(plan) {
     if (!client) return;
+    if (!state.session) {
+      openPix();
+      renderCheckoutCredentials(plan);
+      return;
+    }
+    await createPixForUser(plan);
+  }
 
+  async function createPixForUser(plan) {
+    if (!client) return;
     openPix();
 
     var body = pix.modal.querySelector('#pixBody');
@@ -468,7 +556,9 @@
       foot.textContent = '';
 
       var retry = body.querySelector('#pixRetry');
-      if (retry) retry.addEventListener('click', function () { startCheckout(plan); });
+      if (retry) retry.addEventListener('click', function () { createPixForUser(plan); });
+    } finally {
+      state.busy = false;
     }
   }
 

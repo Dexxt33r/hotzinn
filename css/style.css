@@ -1546,3 +1546,15 @@ body.mp-locked { overflow: hidden; }
   .mp-title { font-size: .76rem; }
   .member-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Checkout: cadastro e acesso dentro do fluxo PIX */
+.pix-credentials { display:flex; flex-direction:column; gap:.8rem; text-align:left; }
+.pix-credentials label { display:flex; flex-direction:column; gap:.35rem; color:var(--ink-dim); font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+.pix-credentials input { width:100%; padding:.85rem 1rem; border:1px solid rgba(255,255,255,.14); border-radius:12px; background:rgba(255,255,255,.05); color:var(--ink); font:inherit; font-size:.92rem; letter-spacing:0; text-transform:none; outline:none; }
+.pix-credentials input:focus { border-color:var(--pink); }
+.pix-credentials-error { min-height:1rem; margin:0; color:#ff8f9e; font-size:.78rem; }
+.pix-login-toggle { border:0; background:transparent; color:var(--pink-2); font:inherit; font-size:.8rem; cursor:pointer; padding:.35rem; }
+.pix-account-note { display:flex; flex-direction:column; gap:.35rem; margin-top:1rem; padding:.9rem 1rem; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:rgba(255,255,255,.035); text-align:left; }
+.pix-account-note strong { color:var(--ink); font-size:.82rem; }
+.pix-account-note span { color:var(--pink-2); font-size:.8rem; overflow-wrap:anywhere; }
+.pix-account-note small { color:var(--ink-dim); font-size:.7rem; line-height:1.5; }
