@@ -1558,3 +1558,7 @@ body.mp-locked { overflow: hidden; }
 .pix-account-note strong { color:var(--ink); font-size:.82rem; }
 .pix-account-note span { color:var(--pink-2); font-size:.8rem; overflow-wrap:anywhere; }
 .pix-account-note small { color:var(--ink-dim); font-size:.7rem; line-height:1.5; }
+
+/* Keep inactive member states hidden even when component styles set display:flex. */
+[hidden] { display: none !important; }
+
