@@ -205,7 +205,7 @@
         kind: kind,
         url: url,
         name: f.name,
-        label: cleanName(f.name),
+        label: isVideo ? ('Video ' + String(videoCount + 1).padStart(2, '0')) : cleanName(f.name),
         size: (f.metadata && f.metadata.size) || 0,
         duration: 0,
         index: tracks.length
@@ -215,7 +215,7 @@
       var card = document.createElement('button');
       card.type = 'button';
       card.className = 'member-card';
-      card.setAttribute('data-name', lower);
+      card.setAttribute('data-name', isVideo ? ('video ' + String(videoCount + 1).padStart(2, '0')) : cleanName(f.name).toLowerCase());
 
       var badge = isVideo ? 'VÍDEO' : isImage ? 'FOTO' : 'ARQUIVO';
       var num = tracks.length;
